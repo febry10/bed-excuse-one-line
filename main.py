@@ -32,8 +32,13 @@ def main() -> int:
     assert 1 <= len(line) <= 280, f"line must be 1-280 chars, got {len(line)}"
     assert "\n" not in line and "\r" not in line, "line must be a single line"
     assert line.strip(), "line must not be only whitespace"
+    assert line == LINE, "line must not have leading or trailing whitespace"
 
-    output_dir = os.environ.get("OUTPUT_DIR", "/output")
+    # Honor the kit's documented output variable first, then the local one.
+    output_dir = (
+        os.environ.get("MAKEFUN_OUTPUT_DIR")
+        or os.environ.get("OUTPUT_DIR", "/output")
+    )
     os.makedirs(output_dir, exist_ok=True)
 
     path = os.path.join(output_dir, "entry.txt")
