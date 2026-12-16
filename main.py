@@ -52,6 +52,13 @@ def main() -> int:
         f"round-trip mismatch: file holds {written!r}, expected {line!r}"
     )
 
+    # Byte-size guard: the file on disk must hold exactly the line's
+    # UTF-8 bytes — no extra bytes (BOM, trailing newline) may sneak in.
+    assert os.path.getsize(path) == len(line.encode("utf-8")), (
+        f"byte-size mismatch: file is {os.path.getsize(path)} bytes, "
+        f"line is {len(line.encode('utf-8'))} UTF-8 bytes"
+    )
+
     print(f"Wrote {len(line)} characters to {path}")
     return 0
 
